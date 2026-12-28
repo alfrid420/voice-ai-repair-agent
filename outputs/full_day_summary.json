@@ -1,0 +1,146 @@
+{
+  "db_backend": "sqlite-fallback",
+  "mongo_backend": "mongodb",
+  "schedule_by_technician": [
+    {
+      "technician_id": "TECH-01",
+      "technician_name": "Rajesh Kumar",
+      "visit_date": "2026-12-29",
+      "time_slot": "09:00-11:00",
+      "customer_name": "Rohan Sharma",
+      "customer_phone": "+91-9811111001",
+      "appliance": "AC",
+      "landmark": "Near Metro Gate 2, Indiranagar",
+      "source": "booked",
+      "decision_reason": "Confirmed visit in 09:00-11:00 with TECH-01 (Rajesh Kumar)."
+    },
+    {
+      "technician_id": "TECH-01",
+      "technician_name": "Rajesh Kumar",
+      "visit_date": "2026-12-29",
+      "time_slot": "11:00-13:00",
+      "customer_name": "Ananya Iyer",
+      "customer_phone": "+91-9811111003",
+      "appliance": "Refrigerator",
+      "landmark": "Behind Reliance Fresh, Koramangala",
+      "source": "booked",
+      "decision_reason": "Confirmed visit in 11:00-13:00 with TECH-01 (Rajesh Kumar)."
+    },
+    {
+      "technician_id": "TECH-02",
+      "technician_name": "Amit Verma",
+      "visit_date": "2026-12-29",
+      "time_slot": "09:00-11:00",
+      "customer_name": "Sunita Devi",
+      "customer_phone": "+91-9811111002",
+      "appliance": "Washing Machine",
+      "landmark": "Opposite Hanuman Mandir, Laxmi Nagar",
+      "source": "booked",
+      "decision_reason": "Confirmed visit in 09:00-11:00 with TECH-02 (Amit Verma)."
+    },
+    {
+      "technician_id": "TECH-02",
+      "technician_name": "Amit Verma",
+      "visit_date": "2026-12-29",
+      "time_slot": "11:00-13:00",
+      "customer_name": "Vikram Singh",
+      "customer_phone": "+91-9822222002",
+      "appliance": "Washing Machine",
+      "landmark": "Opposite DLF Phase 3 Metro",
+      "source": "waitlist_promoted",
+      "decision_reason": "Promoted WL-02 (Vikram Singh) into freed 11:00-13:00 slot."
+    },
+    {
+      "technician_id": "TECH-02",
+      "technician_name": "Amit Verma",
+      "visit_date": "2026-12-29",
+      "time_slot": "14:00-16:00",
+      "customer_name": "Neha Gupta",
+      "customer_phone": "+91-9822222003",
+      "appliance": "Refrigerator",
+      "landmark": "Near Post Office, Malviya Nagar",
+      "source": "waitlist_promoted",
+      "decision_reason": "Promoted WL-03 (Neha Gupta) into freed 14:00-16:00 slot."
+    },
+    {
+      "technician_id": "TECH-02",
+      "technician_name": "Amit Verma",
+      "visit_date": "2026-12-29",
+      "time_slot": "16:00-18:00",
+      "customer_name": "Pooja Kulkarni",
+      "customer_phone": "+91-9811111007",
+      "appliance": "Geyser",
+      "landmark": "Opposite City Mall, Kothrud",
+      "source": "booked",
+      "decision_reason": "Rescheduled visit in 16:00-18:00 with TECH-02 (Amit Verma)."
+    },
+    {
+      "technician_id": "TECH-03",
+      "technician_name": "Suresh Patel",
+      "visit_date": "2026-12-29",
+      "time_slot": "11:00-13:00",
+      "customer_name": "Kavita Joshi",
+      "customer_phone": "+91-9811111005",
+      "appliance": "AC",
+      "landmark": "Next to Apollo Pharmacy, HSR Layout",
+      "source": "booked",
+      "decision_reason": "Confirmed visit in 11:00-13:00 with TECH-03 (Suresh Patel)."
+    }
+  ],
+  "mongo_sample_document": {
+    "visit_id": "VIS-101",
+    "customer_id": "CUST-01",
+    "decision": "schedule_visit",
+    "urgency": "normal",
+    "human_handoff": false,
+    "handoff_reason": null,
+    "one_line_reason": "Confirmed visit in 09:00-11:00 with TECH-01 (Rajesh Kumar).",
+    "details": {
+      "action": "schedule_visit",
+      "assigned_technician_id": "TECH-01",
+      "assigned_slot": "09:00-11:00",
+      "promoted_waitlist_id": null,
+      "promoted_customer_name": null,
+      "one_line_reason": "Confirmed visit in 09:00-11:00 with TECH-01 (Rajesh Kumar)."
+    },
+    "created_at": "2026-12-28T04:50:20.693626+00:00"
+  },
+  "mongo_human_handoff_cases": [
+    {
+      "visit_id": "VIS-108",
+      "customer_id": "CUST-08",
+      "decision": "human_handoff",
+      "urgency": "urgent",
+      "human_handoff": true,
+      "handoff_reason": "Urgent safety hazard reported (e.g., burning smell).",
+      "one_line_reason": "Urgent safety hazard (burning smell) reported; advised power-off and escalated to human.",
+      "details": {
+        "action": "human_handoff",
+        "assigned_technician_id": null,
+        "assigned_slot": null,
+        "promoted_waitlist_id": null,
+        "promoted_customer_name": null,
+        "one_line_reason": "Urgent safety hazard (burning smell) reported; advised power-off and escalated to human."
+      },
+      "created_at": "2026-12-28T04:50:21.205898+00:00"
+    },
+    {
+      "visit_id": "VIS-106",
+      "customer_id": "CUST-06",
+      "decision": "human_handoff",
+      "urgency": "normal",
+      "human_handoff": true,
+      "handoff_reason": "Customer gave a vague time preference instead of a 2-hour slot.",
+      "one_line_reason": "Unclear time slot ('UNCLEAR: Come sometime after lunch, maybe.'); routed to human agent for clarification.",
+      "details": {
+        "action": "human_handoff",
+        "assigned_technician_id": null,
+        "assigned_slot": null,
+        "promoted_waitlist_id": null,
+        "promoted_customer_name": null,
+        "one_line_reason": "Unclear time slot ('UNCLEAR: Come sometime after lunch, maybe.'); routed to human agent for clarification."
+      },
+      "created_at": "2026-12-28T04:50:21.016468+00:00"
+    }
+  ]
+}

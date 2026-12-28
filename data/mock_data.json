@@ -1,0 +1,183 @@
+{
+  "visit_date": "2026-12-29",
+  "time_slots": [
+    "09:00-11:00",
+    "11:00-13:00",
+    "14:00-16:00",
+    "16:00-18:00"
+  ],
+  "technicians": [
+    {
+      "technician_id": "TECH-01",
+      "name": "Rajesh Kumar",
+      "phone": "+91-9810000101",
+      "skills": ["AC", "Refrigerator", "Washing Machine"]
+    },
+    {
+      "technician_id": "TECH-02",
+      "name": "Amit Verma",
+      "phone": "+91-9810000102",
+      "skills": ["Microwave", "Washing Machine", "Geyser"]
+    },
+    {
+      "technician_id": "TECH-03",
+      "name": "Suresh Patel",
+      "phone": "+91-9810000103",
+      "skills": ["AC", "Refrigerator", "RO Purifier"]
+    }
+  ],
+  "visits": [
+    {
+      "visit_id": "VIS-101",
+      "customer_id": "CUST-01",
+      "customer_name": "Rohan Sharma",
+      "phone": "+91-9811111001",
+      "language_pref": "en",
+      "appliance_type": "AC",
+      "booked_slot": "09:00-11:00",
+      "assigned_technician_id": "TECH-01",
+      "address_landmark": "Near Metro Gate 2, Indiranagar"
+    },
+    {
+      "visit_id": "VIS-102",
+      "customer_id": "CUST-02",
+      "customer_name": "Sunita Devi",
+      "phone": "+91-9811111002",
+      "language_pref": "hi",
+      "appliance_type": "Washing Machine",
+      "booked_slot": "09:00-11:00",
+      "assigned_technician_id": "TECH-02",
+      "address_landmark": "Opposite Hanuman Mandir, Laxmi Nagar"
+    },
+    {
+      "visit_id": "VIS-103",
+      "customer_id": "CUST-03",
+      "customer_name": "Ananya Iyer",
+      "phone": "+91-9811111003",
+      "language_pref": "en",
+      "appliance_type": "Refrigerator",
+      "booked_slot": "11:00-13:00",
+      "assigned_technician_id": "TECH-01",
+      "address_landmark": "Behind Reliance Fresh, Koramangala"
+    },
+    {
+      "visit_id": "VIS-104",
+      "customer_id": "CUST-04",
+      "customer_name": "Manoj Tiwari",
+      "phone": "+91-9811111004",
+      "language_pref": "hi",
+      "appliance_type": "Microwave",
+      "booked_slot": "11:00-13:00",
+      "assigned_technician_id": "TECH-02",
+      "address_landmark": "Near SBI ATM, Sector 18"
+    },
+    {
+      "visit_id": "VIS-105",
+      "customer_id": "CUST-05",
+      "customer_name": "Kavita Joshi",
+      "phone": "+91-9811111005",
+      "language_pref": "en",
+      "appliance_type": "AC",
+      "booked_slot": "11:00-13:00",
+      "assigned_technician_id": "TECH-03",
+      "address_landmark": "Next to Apollo Pharmacy, HSR Layout"
+    },
+    {
+      "visit_id": "VIS-106",
+      "customer_id": "CUST-06",
+      "customer_name": "Deepak Malhotra",
+      "phone": "+91-9811111006",
+      "language_pref": "en",
+      "appliance_type": "Washing Machine",
+      "booked_slot": "14:00-16:00",
+      "assigned_technician_id": "TECH-01",
+      "address_landmark": "Near Central Park, Rajouri Garden"
+    },
+    {
+      "visit_id": "VIS-107",
+      "customer_id": "CUST-07",
+      "customer_name": "Pooja Kulkarni",
+      "phone": "+91-9811111007",
+      "language_pref": "en",
+      "appliance_type": "Geyser",
+      "booked_slot": "14:00-16:00",
+      "assigned_technician_id": "TECH-02",
+      "address_landmark": "Opposite City Mall, Kothrud"
+    },
+    {
+      "visit_id": "VIS-108",
+      "customer_id": "CUST-08",
+      "customer_name": "Ramesh Yadav",
+      "phone": "+91-9811111008",
+      "language_pref": "hi",
+      "appliance_type": "RO Purifier",
+      "booked_slot": "16:00-18:00",
+      "assigned_technician_id": "TECH-03",
+      "address_landmark": "Near Water Tank, Gomti Nagar"
+    },
+    {
+      "visit_id": "VIS-109",
+      "customer_id": "CUST-09",
+      "customer_name": "Meera Nair",
+      "phone": "+91-9811111009",
+      "language_pref": "en",
+      "appliance_type": "Refrigerator",
+      "booked_slot": "16:00-18:00",
+      "assigned_technician_id": "TECH-01",
+      "address_landmark": "Beside St. Mary School, Bandra"
+    },
+    {
+      "visit_id": "VIS-110",
+      "customer_id": "CUST-10",
+      "customer_name": "Farhan Khan",
+      "phone": "+91-9811111010",
+      "language_pref": "hi",
+      "appliance_type": "Microwave",
+      "booked_slot": "16:00-18:00",
+      "assigned_technician_id": "TECH-02",
+      "address_landmark": "Near Jama Masjid Road, Old City"
+    }
+  ],
+  "waiting_list": [
+    {
+      "wait_id": "WL-01",
+      "customer_id": "CUST-11",
+      "customer_name": "Priya Nair",
+      "phone": "+91-9822222001",
+      "appliance_type": "AC",
+      "preferred_slot": "09:00-11:00",
+      "address_landmark": "Near Lotus Temple Gate, Kalkaji",
+      "priority": 1
+    },
+    {
+      "wait_id": "WL-02",
+      "customer_id": "CUST-12",
+      "customer_name": "Vikram Singh",
+      "phone": "+91-9822222002",
+      "appliance_type": "Washing Machine",
+      "preferred_slot": "11:00-13:00",
+      "address_landmark": "Opposite DLF Phase 3 Metro",
+      "priority": 2
+    },
+    {
+      "wait_id": "WL-03",
+      "customer_id": "CUST-13",
+      "customer_name": "Neha Gupta",
+      "phone": "+91-9822222003",
+      "appliance_type": "Refrigerator",
+      "preferred_slot": "14:00-16:00",
+      "address_landmark": "Near Post Office, Malviya Nagar",
+      "priority": 3
+    },
+    {
+      "wait_id": "WL-04",
+      "customer_id": "CUST-14",
+      "customer_name": "Arjun Mehta",
+      "phone": "+91-9822222004",
+      "appliance_type": "Geyser",
+      "preferred_slot": "16:00-18:00",
+      "address_landmark": "Behind Green Park Market",
+      "priority": 4
+    }
+  ]
+}

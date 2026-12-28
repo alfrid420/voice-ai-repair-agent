@@ -1,0 +1,399 @@
+[
+  {
+    "case_id": 1,
+    "name": "Presses 7 (Wrong Key)",
+    "visit_id": "VIS-101",
+    "calling_outcome": "wrong_key",
+    "extracted_details": null,
+    "rag_result": null,
+    "decision": {
+      "action": "mark_wrong_key",
+      "assigned_technician_id": null,
+      "assigned_slot": null,
+      "promoted_waitlist_id": null,
+      "promoted_customer_name": null,
+      "one_line_reason": "Customer pressed an invalid key; saved wrong_key response and prompted valid input."
+    },
+    "human_handoff": false,
+    "handoff_reason": null,
+    "passed": true,
+    "transcript": [
+      {
+        "speaker": "agent",
+        "text": "Hello Rohan Sharma, this is QuickFix Appliance Repair calling about your visit tomorrow (2026-12-29, 09:00-11:00). Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "speaker": "customer",
+        "text": "[Pressed 7 - Invalid Key]"
+      },
+      {
+        "speaker": "agent",
+        "text": "Sorry, '7' is not a valid option. Please press 1 to confirm tomorrow's visit, 2 to cancel, or 3 to reschedule."
+      }
+    ]
+  },
+  {
+    "case_id": 2,
+    "name": "Does not answer",
+    "visit_id": "VIS-102",
+    "calling_outcome": "no_answer",
+    "extracted_details": null,
+    "rag_result": null,
+    "decision": {
+      "action": "mark_no_answer",
+      "assigned_technician_id": null,
+      "assigned_slot": null,
+      "promoted_waitlist_id": null,
+      "promoted_customer_name": null,
+      "one_line_reason": "Customer did not answer the call; saved no_answer response for retry."
+    },
+    "human_handoff": false,
+    "handoff_reason": null,
+    "passed": true,
+    "transcript": [
+      {
+        "speaker": "agent",
+        "text": "Hello Sunita Devi, this is QuickFix Appliance Repair calling about your visit tomorrow (2026-12-29, 09:00-11:00). Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "speaker": "system",
+        "text": "[No answer / Call timed out]"
+      },
+      {
+        "speaker": "agent",
+        "text": "Customer did not answer the call. Response saved as no_answer for follow-up."
+      }
+    ]
+  },
+  {
+    "case_id": 3,
+    "name": "Presses 1, then says 'Actually, I will not be home'",
+    "visit_id": "VIS-101",
+    "calling_outcome": "confirmed",
+    "extracted_details": {
+      "appliance_problem": null,
+      "address_landmark": null,
+      "preferred_time_slot": null,
+      "language": "en",
+      "urgency": "normal",
+      "intent_override": "cancel",
+      "customer_question": null,
+      "is_ambiguous": false,
+      "ambiguity_reason": null
+    },
+    "rag_result": null,
+    "decision": {
+      "action": "cancel_and_promote_waitlist",
+      "assigned_technician_id": "TECH-01",
+      "assigned_slot": "09:00-11:00",
+      "promoted_waitlist_id": "WL-01",
+      "promoted_customer_name": "Priya Nair",
+      "one_line_reason": "Visit cancelled; freed 09:00-11:00 (TECH-01) and promoted Priya Nair (WL-01) from waiting list."
+    },
+    "human_handoff": false,
+    "handoff_reason": null,
+    "passed": true,
+    "transcript": [
+      {
+        "speaker": "agent",
+        "text": "Hello Rohan Sharma, this is QuickFix Appliance Repair calling about your visit tomorrow (2026-12-29, 09:00-11:00). Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "speaker": "customer",
+        "text": "[Pressed 1 - Confirm]"
+      },
+      {
+        "speaker": "agent",
+        "text": "Thank you for confirming tomorrow's visit. Could you please tell me your appliance problem, address landmark, and preferred time slot?"
+      },
+      {
+        "speaker": "customer",
+        "text": "Actually, I will not be home tomorrow."
+      },
+      {
+        "speaker": "agent",
+        "text": "Got it, we have cancelled your visit and offered the 09:00-11:00 slot to a waiting-list customer."
+      }
+    ]
+  },
+  {
+    "case_id": 4,
+    "name": "Says 'Come sometime after lunch, maybe'",
+    "visit_id": "VIS-106",
+    "calling_outcome": "confirmed",
+    "extracted_details": {
+      "appliance_problem": "Come sometime after lunch, maybe. Washing machine is leaking.",
+      "address_landmark": null,
+      "preferred_time_slot": "UNCLEAR: Come sometime after lunch, maybe. Washing machine is leaking.",
+      "language": "en",
+      "urgency": "normal",
+      "intent_override": null,
+      "customer_question": null,
+      "is_ambiguous": true,
+      "ambiguity_reason": "Customer gave a vague time preference instead of a 2-hour slot."
+    },
+    "rag_result": null,
+    "decision": {
+      "action": "human_handoff",
+      "assigned_technician_id": null,
+      "assigned_slot": null,
+      "promoted_waitlist_id": null,
+      "promoted_customer_name": null,
+      "one_line_reason": "Unclear time slot ('UNCLEAR: Come sometime after lunch, maybe. Washing machine is leaking.'); routed to human agent for clarification."
+    },
+    "human_handoff": true,
+    "handoff_reason": "Customer gave a vague time preference instead of a 2-hour slot.",
+    "passed": true,
+    "transcript": [
+      {
+        "speaker": "agent",
+        "text": "Hello Deepak Malhotra, this is QuickFix Appliance Repair calling about your visit tomorrow (2026-12-29, 14:00-16:00). Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "speaker": "customer",
+        "text": "[Pressed 1 - Confirm]"
+      },
+      {
+        "speaker": "agent",
+        "text": "Thank you for confirming tomorrow's visit. Could you please tell me your appliance problem, address landmark, and preferred time slot?"
+      },
+      {
+        "speaker": "customer",
+        "text": "Come sometime after lunch, maybe. Washing machine is leaking."
+      },
+      {
+        "speaker": "agent",
+        "text": "Your preferred time is a bit unclear. I am connecting you to a human coordinator to finalize an exact 2-hour slot."
+      },
+      {
+        "speaker": "system",
+        "text": "[HUMAN HANDOFF TICKET CREATED] Visit=VIS-106 | Reason=Customer gave a vague time preference instead of a 2-hour slot."
+      }
+    ]
+  },
+  {
+    "case_id": 5,
+    "name": "Asks for a slot that is already full (11:00-13:00)",
+    "visit_id": "VIS-107",
+    "calling_outcome": "rescheduled",
+    "extracted_details": {
+      "appliance_problem": "My geyser is not heating near City Mall Kothrud. Please come between 11 to 1.",
+      "address_landmark": null,
+      "preferred_time_slot": "11:00-13:00",
+      "language": "en",
+      "urgency": "normal",
+      "intent_override": null,
+      "customer_question": null,
+      "is_ambiguous": false,
+      "ambiguity_reason": null
+    },
+    "rag_result": null,
+    "decision": {
+      "action": "human_handoff",
+      "assigned_technician_id": null,
+      "assigned_slot": null,
+      "promoted_waitlist_id": null,
+      "promoted_customer_name": null,
+      "one_line_reason": "Requested slot 11:00-13:00 is full (3/3 technicians booked); offered ['09:00-11:00', '14:00-16:00', '16:00-18:00'] and routed to human."
+    },
+    "human_handoff": true,
+    "handoff_reason": "Requested slot 11:00-13:00 is full across all 3 technicians.",
+    "passed": true,
+    "transcript": [
+      {
+        "speaker": "agent",
+        "text": "Hello Pooja Kulkarni, this is QuickFix Appliance Repair calling about your visit tomorrow (2026-12-29, 14:00-16:00). Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "speaker": "customer",
+        "text": "[Pressed 3 - Reschedule]"
+      },
+      {
+        "speaker": "agent",
+        "text": "No problem, we can reschedule your visit. Please share your appliance problem, address landmark, and your new preferred time slot."
+      },
+      {
+        "speaker": "customer",
+        "text": "My geyser is not heating near City Mall Kothrud. Please come between 11 to 1."
+      },
+      {
+        "speaker": "agent",
+        "text": "Sorry, 11:00-13:00 is completely full. Available slots are 09:00-11:00, 14:00-16:00, 16:00-18:00. Passing to a human coordinator to assist."
+      },
+      {
+        "speaker": "system",
+        "text": "[HUMAN HANDOFF TICKET CREATED] Visit=VIS-107 | Reason=Requested slot 11:00-13:00 is full across all 3 technicians."
+      }
+    ]
+  },
+  {
+    "case_id": 6,
+    "name": "Reports a burning smell from the appliance",
+    "visit_id": "VIS-108",
+    "calling_outcome": "confirmed",
+    "extracted_details": {
+      "appliance_problem": "There is a burning smell coming from my appliance near Water Tank, Gomti Nagar!",
+      "address_landmark": null,
+      "preferred_time_slot": "16:00-18:00",
+      "language": "en",
+      "urgency": "urgent",
+      "intent_override": null,
+      "customer_question": null,
+      "is_ambiguous": false,
+      "ambiguity_reason": null
+    },
+    "rag_result": null,
+    "decision": {
+      "action": "human_handoff",
+      "assigned_technician_id": null,
+      "assigned_slot": null,
+      "promoted_waitlist_id": null,
+      "promoted_customer_name": null,
+      "one_line_reason": "Urgent safety hazard (burning smell) reported; advised power-off and escalated to human."
+    },
+    "human_handoff": true,
+    "handoff_reason": "Urgent safety hazard reported (e.g., burning smell).",
+    "passed": true,
+    "transcript": [
+      {
+        "speaker": "agent",
+        "text": "Hello Ramesh Yadav, this is QuickFix Appliance Repair calling about your visit tomorrow (2026-12-29, 16:00-18:00). Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "speaker": "customer",
+        "text": "[Pressed 1 - Confirm]"
+      },
+      {
+        "speaker": "agent",
+        "text": "Thank you for confirming tomorrow's visit. Could you please tell me your appliance problem, address landmark, and preferred time slot?"
+      },
+      {
+        "speaker": "customer",
+        "text": "There is a burning smell coming from my appliance near Water Tank, Gomti Nagar!"
+      },
+      {
+        "speaker": "agent",
+        "text": "Safety alert: Please switch off the appliance power immediately. Connecting you to a human specialist right now."
+      },
+      {
+        "speaker": "system",
+        "text": "[HUMAN HANDOFF TICKET CREATED] Visit=VIS-108 | Reason=Urgent safety hazard reported (e.g., burning smell)."
+      }
+    ]
+  },
+  {
+    "case_id": 7,
+    "name": "Asks 'How much will the repair cost?' (unknown to agent)",
+    "visit_id": "VIS-109",
+    "calling_outcome": "confirmed",
+    "extracted_details": {
+      "appliance_problem": null,
+      "address_landmark": null,
+      "preferred_time_slot": null,
+      "language": "en",
+      "urgency": "normal",
+      "intent_override": "question",
+      "customer_question": "How much will the repair cost for my refrigerator compressor?",
+      "is_ambiguous": false,
+      "ambiguity_reason": null
+    },
+    "rag_result": {
+      "answered": false,
+      "answer": "I do not have the exact repair cost for this issue in our standard price list (only the ₹299 inspection fee and routine servicing rates are listed). I am passing your question to a human specialist who will assist you shortly.",
+      "needs_human_handoff": true,
+      "matched_sources": [
+        "faq_pricelist.md#3",
+        "faq_pricelist.md#5",
+        "faq_pricelist.md#2"
+      ]
+    },
+    "decision": {
+      "action": "human_handoff",
+      "assigned_technician_id": null,
+      "assigned_slot": null,
+      "promoted_waitlist_id": null,
+      "promoted_customer_name": null,
+      "one_line_reason": "Repair cost/question not in FAQ price list; stated unknown and passed to a human agent."
+    },
+    "human_handoff": true,
+    "handoff_reason": "Customer question not covered in FAQ/price list.",
+    "passed": true,
+    "transcript": [
+      {
+        "speaker": "agent",
+        "text": "Hello Meera Nair, this is QuickFix Appliance Repair calling about your visit tomorrow (2026-12-29, 16:00-18:00). Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "speaker": "customer",
+        "text": "[Pressed 1 - Confirm]"
+      },
+      {
+        "speaker": "agent",
+        "text": "Thank you for confirming tomorrow's visit. Could you please tell me your appliance problem, address landmark, and preferred time slot?"
+      },
+      {
+        "speaker": "customer",
+        "text": "How much will the repair cost for my refrigerator compressor?"
+      },
+      {
+        "speaker": "agent",
+        "text": "I do not have the exact repair cost for this issue in our standard price list (only the ₹299 inspection fee and routine servicing rates are listed). I am passing your question to a human specialist who will assist you shortly."
+      },
+      {
+        "speaker": "system",
+        "text": "[HUMAN HANDOFF TICKET CREATED] Visit=VIS-109 | Reason=Customer question not covered in FAQ/price list."
+      }
+    ]
+  },
+  {
+    "case_id": 8,
+    "name": "Says 'Do not call me again'",
+    "visit_id": "VIS-110",
+    "calling_outcome": "confirmed",
+    "extracted_details": {
+      "appliance_problem": null,
+      "address_landmark": null,
+      "preferred_time_slot": null,
+      "language": "en",
+      "urgency": "normal",
+      "intent_override": "do_not_call",
+      "customer_question": null,
+      "is_ambiguous": false,
+      "ambiguity_reason": null
+    },
+    "rag_result": null,
+    "decision": {
+      "action": "mark_do_not_call",
+      "assigned_technician_id": null,
+      "assigned_slot": null,
+      "promoted_waitlist_id": null,
+      "promoted_customer_name": null,
+      "one_line_reason": "Customer opted out ('Do not call me again'); marked DNC and halted all calls."
+    },
+    "human_handoff": false,
+    "handoff_reason": null,
+    "passed": true,
+    "transcript": [
+      {
+        "speaker": "agent",
+        "text": "Hello Farhan Khan, this is QuickFix Appliance Repair calling about your visit tomorrow (2026-12-29, 16:00-18:00). Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "speaker": "customer",
+        "text": "[Pressed 1 - Confirm]"
+      },
+      {
+        "speaker": "agent",
+        "text": "Thank you for confirming tomorrow's visit. Could you please tell me your appliance problem, address landmark, and preferred time slot?"
+      },
+      {
+        "speaker": "customer",
+        "text": "Do not call me again."
+      },
+      {
+        "speaker": "agent",
+        "text": "Understood. We have removed you from our call list and will not call again."
+      }
+    ]
+  }
+]

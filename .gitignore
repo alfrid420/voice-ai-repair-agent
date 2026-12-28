@@ -1,0 +1,19 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Virtual environments
+.venv/
+venv/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local runtime DBs
+outputs/*.db
+outputs/*.db-wal
+outputs/*.db-shm
+outputs/mongo_local_store.json
