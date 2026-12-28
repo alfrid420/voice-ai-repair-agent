@@ -35,6 +35,7 @@ def run_decision_agent(
     pref_slot = extracted.get("preferred_time_slot")
     problem = extracted.get("appliance_problem")
     landmark = extracted.get("address_landmark") or state.get("existing_landmark")
+    is_hi = (state.get("language_pref") or "").lower() == "hi" or extracted.get("language") in ("hi", "hi-en")
 
     human_handoff = False
     handoff_reason = None
@@ -47,7 +48,14 @@ def run_decision_agent(
             one_line_reason="Customer opted out ('Do not call me again'); marked DNC and halted all calls.",
         )
         transcript.append(
-            {"speaker": "agent", "text": "Understood. We have removed you from our call list and will not call again."}
+            {
+                "speaker": "agent",
+                "text": (
+                    "समझ गया। हमने आपका नंबर कॉल सूची से हटा दिया है और हम आपको दोबारा कॉल नहीं करेंगे।"
+                    if is_hi
+                    else "Understood. We have removed you from our call list and will not call again."
+                ),
+            }
         )
 
     # 2. Urgent safety hazard (e.g. burning smell) -> immediate human handoff
@@ -62,7 +70,11 @@ def run_decision_agent(
         transcript.append(
             {
                 "speaker": "agent",
-                "text": "Safety alert: Please switch off the appliance power immediately. Connecting you to a human specialist right now.",
+                "text": (
+                    "सुरक्षा चेतावनी: कृपया तुरंत अप्लायंस की बिजली बंद कर दें। मैं आपको अभी हमारे विशेषज्ञ से जोड़ रहा हूँ।"
+                    if is_hi
+                    else "Safety alert: Please switch off the appliance power immediately. Connecting you to a human specialist right now."
+                ),
             }
         )
 
@@ -75,7 +87,12 @@ def run_decision_agent(
             action="human_handoff",
             one_line_reason="Repair cost/question not in FAQ price list; stated unknown and passed to a human agent.",
         )
-        transcript.append({"speaker": "agent", "text": rag.get("answer", "Passing your question to a human specialist.")})
+        rag_msg = (
+            "इस समस्या का सटीक रिपेयर खर्च हमारी प्राइस लिस्ट में नहीं है (केवल ₹299 विज़िटिंग शुल्क और सामान्य सर्विस रेट सूचीबद्ध हैं)। मैं आपका सवाल हमारे कस्टमर सपोर्ट एजेंट को भेज रहा हूँ।"
+            if is_hi
+            else rag.get("answer", "Passing your question to a human specialist.")
+        )
+        transcript.append({"speaker": "agent", "text": rag_msg})
 
     # 4. No answer
     elif calling_outcome == "no_answer":
@@ -110,7 +127,11 @@ def run_decision_agent(
             transcript.append(
                 {
                     "speaker": "agent",
-                    "text": f"Got it, we have cancelled your visit and offered the {booked_slot} slot to a waiting-list customer.",
+                    "text": (
+                        f"ठीक है, हमने आपकी विजिट कैंसिल कर दी है और {booked_slot} का स्लॉट वेटिंग लिस्ट के ग्राहक को दे दिया है।"
+                        if is_hi
+                        else f"Got it, we have cancelled your visit and offered the {booked_slot} slot to a waiting-list customer."
+                    ),
                 }
             )
         else:
@@ -131,7 +152,11 @@ def run_decision_agent(
         transcript.append(
             {
                 "speaker": "agent",
-                "text": "Your preferred time is a bit unclear. I am connecting you to a human coordinator to finalize an exact 2-hour slot.",
+                "text": (
+                    "आपका पसंदीदा समय स्पष्ट नहीं है। सही 2-घंटे का स्लॉट तय करने के लिए मैं आपको हमारे कोऑर्डिनेटर से जोड़ रहा हूँ।"
+                    if is_hi
+                    else "Your preferred time is a bit unclear. I am connecting you to a human coordinator to finalize an exact 2-hour slot."
+                ),
             }
         )
 
@@ -152,7 +177,11 @@ def run_decision_agent(
             transcript.append(
                 {
                     "speaker": "agent",
-                    "text": f"All set! Technician {tech_name} ({tech_id}) is already scheduled for tomorrow {target_slot}.",
+                    "text": (
+                        f"सब तैयार है! टेक्नीशियन {tech_name} ({tech_id}) कल {target_slot} के लिए पहले से शेड्यूल हैं।"
+                        if is_hi
+                        else f"All set! Technician {tech_name} ({tech_id}) is already scheduled for tomorrow {target_slot}."
+                    ),
                 }
             )
         else:
@@ -178,7 +207,11 @@ def run_decision_agent(
                 transcript.append(
                     {
                         "speaker": "agent",
-                        "text": f"Sorry, {target_slot} is completely full. Available slots are {', '.join(available_slots) or 'none'}. Passing to a human coordinator to assist.",
+                        "text": (
+                            f"माफ़ कीजिए, {target_slot} स्लॉट पूरी तरह बुक है। उपलब्ध स्लॉट {', '.join(available_slots) or 'कोई नहीं'} हैं। मैं आपको कोऑर्डिनेटर से जोड़ रहा हूँ।"
+                            if is_hi
+                            else f"Sorry, {target_slot} is completely full. Available slots are {', '.join(available_slots) or 'none'}. Passing to a human coordinator to assist."
+                        ),
                     }
                 )
             else:
@@ -227,7 +260,11 @@ def run_decision_agent(
                     transcript.append(
                         {
                             "speaker": "agent",
-                            "text": f"All set! Technician {free_tech['name']} ({tech_id}) is scheduled for tomorrow {target_slot}.",
+                            "text": (
+                                f"सब तैयार है! टेक्नीशियन {free_tech['name']} ({tech_id}) कल {target_slot} बजे आएंगे।"
+                                if is_hi
+                                else f"All set! Technician {free_tech['name']} ({tech_id}) is scheduled for tomorrow {target_slot}."
+                            ),
                         }
                     )
 

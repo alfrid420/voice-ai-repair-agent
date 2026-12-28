@@ -50,6 +50,7 @@ def run_full_day() -> None:
                 "booked_slot": v["booked_slot"],
                 "assigned_technician_id": v["assigned_technician_id"],
                 "existing_landmark": v["address_landmark"],
+                "language_pref": v.get("language_pref", "en"),
                 "dtmf_input": dtmf,
                 "customer_reply": reply,
             }

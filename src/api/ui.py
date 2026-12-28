@@ -235,10 +235,10 @@ HOME_HTML = """<!doctype html>
         <span class="sub-label">1. Select Customer Visit</span>
         <select id="visit_id">
           <option value="VIS-101">VIS-101 &middot; Rohan Sharma (AC, 09:00-11:00)</option>
-          <option value="VIS-102">VIS-102 &middot; Sunita Devi (Washing Machine, 09:00-11:00)</option>
+          <option value="VIS-102">VIS-102 &middot; Sunita Devi [Hindi] (Washing Machine, 09:00-11:00)</option>
           <option value="VIS-103">VIS-103 &middot; Ananya Iyer (Refrigerator, 11:00-13:00)</option>
           <option value="VIS-106">VIS-106 &middot; Deepak Malhotra (Washing Machine, 14:00-16:00)</option>
-          <option value="VIS-108">VIS-108 &middot; Ramesh Yadav (RO Purifier, 16:00-18:00)</option>
+          <option value="VIS-108">VIS-108 &middot; Ramesh Yadav [Hindi] (RO Purifier, 16:00-18:00)</option>
         </select>
 
         <span class="sub-label">2. Customer Keypad Press</span>

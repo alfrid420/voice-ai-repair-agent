@@ -106,6 +106,7 @@ class CallAgentState(TypedDict, total=False):
     booked_slot: str
     assigned_technician_id: str
     existing_landmark: str
+    language_pref: str
 
     # Simulated / live interaction inputs
     dtmf_input: str  # '1', '2', '3', '7', 'no_answer', etc.

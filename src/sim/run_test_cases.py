@@ -121,6 +121,7 @@ def run_all_test_cases() -> list[dict[str, Any]]:
             "booked_slot": visit["booked_slot"],
             "assigned_technician_id": visit["assigned_technician_id"],
             "existing_landmark": visit["address_landmark"],
+            "language_pref": visit.get("language_pref", "en"),
             "dtmf_input": tc["dtmf_input"],
             "customer_reply": tc["customer_reply"],
         }

@@ -53,7 +53,7 @@
     "transcript": [
       {
         "speaker": "agent",
-        "text": "Hello Sunita Devi, this is QuickFix Appliance Repair calling about your visit tomorrow (2026-12-29, 09:00-11:00). Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+        "text": "नमस्ते Sunita Devi, मैं QuickFix अप्लायंस रिपेयर से आपकी कल (2026-12-29, 09:00-11:00) की विजिट के बारे में कॉल कर रहा हूँ। कल की विजिट कन्फर्म करने के लिए 1 दबाएँ, कैंसिल करने के लिए 2 दबाएँ, और रीशेड्यूल करने के लिए 3 दबाएँ।"
       },
       {
         "speaker": "system",
@@ -61,7 +61,7 @@
       },
       {
         "speaker": "agent",
-        "text": "Customer did not answer the call. Response saved as no_answer for follow-up."
+        "text": "ग्राहक ने कॉल का जवाब नहीं दिया। फॉलो-अप के लिए no_answer के रूप में सेव किया गया।"
       }
     ]
   },
@@ -257,15 +257,15 @@
     "transcript": [
       {
         "speaker": "agent",
-        "text": "Hello Ramesh Yadav, this is QuickFix Appliance Repair calling about your visit tomorrow (2026-12-29, 16:00-18:00). Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+        "text": "नमस्ते Ramesh Yadav, मैं QuickFix अप्लायंस रिपेयर से आपकी कल (2026-12-29, 16:00-18:00) की विजिट के बारे में कॉल कर रहा हूँ। कल की विजिट कन्फर्म करने के लिए 1 दबाएँ, कैंसिल करने के लिए 2 दबाएँ, और रीशेड्यूल करने के लिए 3 दबाएँ।"
       },
       {
         "speaker": "customer",
-        "text": "[Pressed 1 - Confirm]"
+        "text": "[1 दबाया - कन्फर्म]"
       },
       {
         "speaker": "agent",
-        "text": "Thank you for confirming tomorrow's visit. Could you please tell me your appliance problem, address landmark, and preferred time slot?"
+        "text": "कल की विजिट कन्फर्म करने के लिए धन्यवाद। कृपया अपने अप्लायंस की समस्या, पास का लैंडमार्क और पसंदीदा समय स्लॉट बताएं।"
       },
       {
         "speaker": "customer",
@@ -273,7 +273,7 @@
       },
       {
         "speaker": "agent",
-        "text": "Safety alert: Please switch off the appliance power immediately. Connecting you to a human specialist right now."
+        "text": "सुरक्षा चेतावनी: कृपया तुरंत अप्लायंस की बिजली बंद कर दें। मैं आपको अभी हमारे विशेषज्ञ से जोड़ रहा हूँ।"
       },
       {
         "speaker": "system",
@@ -376,15 +376,15 @@
     "transcript": [
       {
         "speaker": "agent",
-        "text": "Hello Farhan Khan, this is QuickFix Appliance Repair calling about your visit tomorrow (2026-12-29, 16:00-18:00). Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+        "text": "नमस्ते Farhan Khan, मैं QuickFix अप्लायंस रिपेयर से आपकी कल (2026-12-29, 16:00-18:00) की विजिट के बारे में कॉल कर रहा हूँ। कल की विजिट कन्फर्म करने के लिए 1 दबाएँ, कैंसिल करने के लिए 2 दबाएँ, और रीशेड्यूल करने के लिए 3 दबाएँ।"
       },
       {
         "speaker": "customer",
-        "text": "[Pressed 1 - Confirm]"
+        "text": "[1 दबाया - कन्फर्म]"
       },
       {
         "speaker": "agent",
-        "text": "Thank you for confirming tomorrow's visit. Could you please tell me your appliance problem, address landmark, and preferred time slot?"
+        "text": "कल की विजिट कन्फर्म करने के लिए धन्यवाद। कृपया अपने अप्लायंस की समस्या, पास का लैंडमार्क और पसंदीदा समय स्लॉट बताएं।"
       },
       {
         "speaker": "customer",
@@ -392,7 +392,7 @@
       },
       {
         "speaker": "agent",
-        "text": "Understood. We have removed you from our call list and will not call again."
+        "text": "समझ गया। हमने आपका नंबर कॉल सूची से हटा दिया है और हम आपको दोबारा कॉल नहीं करेंगे।"
       }
     ]
   }

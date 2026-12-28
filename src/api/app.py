@@ -53,6 +53,7 @@ def simulate_call(req: SimulateCallRequest):
             "booked_slot": visit["booked_slot"],
             "assigned_technician_id": visit["assigned_technician_id"],
             "existing_landmark": visit["address_landmark"],
+            "language_pref": visit.get("language_pref", "en"),
             "dtmf_input": req.dtmf_input,
             "customer_reply": req.customer_reply,
             "simulate_failure": req.simulate_failure,
@@ -89,6 +90,7 @@ def api_run_full_day():
                 "booked_slot": v["booked_slot"],
                 "assigned_technician_id": v["assigned_technician_id"],
                 "existing_landmark": v["address_landmark"],
+                "language_pref": v.get("language_pref", "en"),
                 "dtmf_input": dtmf,
                 "customer_reply": reply,
             }
