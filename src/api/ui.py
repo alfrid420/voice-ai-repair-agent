@@ -329,7 +329,7 @@ HOME_HTML = """<!doctype html>
       document.getElementById('visit_id').value = visitId;
       pickKey(key);
       document.getElementById('customer_reply').value = reply;
-      runCall();
+      document.getElementById('live-badge').textContent = 'Ready — click Start Call';
     }
 
     function esc(s) {
